@@ -1,48 +1,76 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
+import { Platform } from "react-native";
 
-import { Platform } from 'react-native';
-
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
+// Accent blue used in the screenshot
+const accentBlue = "#2F80FF";
 
 export const Colors = {
   light: {
-    text: '#11181C',
-    background: '#fff',
-    tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
-    tabIconSelected: tintColorLight,
+    // main text
+    text: "#0F172A",
+
+    // page background
+    background: "#F6F8FC",
+
+    // cards / sections
+    surface: "#FFFFFF",
+    surface2: "#F1F5F9",
+
+    // primary accent (buttons, icons, selected state)
+    tint: accentBlue,
+
+    // secondary text / icons
+    icon: "#64748B",
+    muted: "#94A3B8",
+
+    // borders / dividers
+    divider: "rgba(15, 23, 42, 0.08)",
+    border: "rgba(15, 23, 42, 0.10)",
+
+    // tabs
+    tabIconDefault: "#64748B",
+    tabIconSelected: accentBlue,
   },
+
   dark: {
-    text: '#ECEDEE',
-    background: '#151718',
-    tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
-    tabIconSelected: tintColorDark,
+    // main text
+    text: "#EAF0FF",
+
+    // page background (deep navy)
+    background: "#0B1622",
+
+    // cards / sections (slightly lighter navy)
+    surface: "#132433",
+    surface2: "#0F1F2C",
+
+    // primary accent (blue)
+    tint: accentBlue,
+
+    // secondary text / icons
+    icon: "#8FA3B8",
+    muted: "#6F869D",
+
+    // borders / dividers (subtle)
+    divider: "rgba(255, 255, 255, 0.08)",
+    border: "rgba(255, 255, 255, 0.10)",
+
+    // tabs
+    tabIconDefault: "#8FA3B8",
+    tabIconSelected: accentBlue,
   },
 };
 
 export const Fonts = Platform.select({
   ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
+    sans: "system-ui",
+    serif: "ui-serif",
+    rounded: "ui-rounded",
+    mono: "ui-monospace",
   },
   default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
+    sans: "normal",
+    serif: "serif",
+    rounded: "normal",
+    mono: "monospace",
   },
   web: {
     sans: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",

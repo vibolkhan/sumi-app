@@ -100,8 +100,8 @@ export default function AddToCartSheet({
             onPress={onAdd}
             style={[styles.addBtn, { backgroundColor: theme.tint }]}
           >
-            <Ionicons name="cart" size={18} color={theme.background} />
-            <Text style={[styles.addBtnText, { color: theme.background }]}>
+            <Ionicons name="cart" size={18} color={ "#fff"} />
+            <Text style={[styles.addBtnText, { color: "#fff" }]}>
               Add {qty} to cart
             </Text>
           </Pressable>

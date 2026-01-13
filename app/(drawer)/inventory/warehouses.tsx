@@ -1,13 +1,13 @@
-
 import DataTable, { Column } from '@/components/ui/DataTable';
+import React, { useState } from 'react';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+
 import FormDialog from '@/components/ui/FormDialog';
 import { Colors } from '@/constants/theme';
 import { useDashboard } from '@/context/DashboardContext';
 import { useTheme } from '@/context/ThemeContext';
 import { Warehouse } from '@/types/dashboard';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import React, { useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 export default function WarehousesScreen() {
     const { warehouses, addWarehouse } = useDashboard();
@@ -47,7 +47,7 @@ export default function WarehousesScreen() {
                         style={[styles.addBtn, { backgroundColor: theme.tint }]}
                     >
                         <Ionicons name="add" size={20} color="#fff" />
-                        <Text style={styles.addBtnText}>Add Warehouse</Text>
+                        {/* <Text style={styles.addBtnText}>Add Warehouse</Text> */}
                     </Pressable>
                 }
             />

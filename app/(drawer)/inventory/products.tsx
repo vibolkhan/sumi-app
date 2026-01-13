@@ -1,13 +1,13 @@
-
 import DataTable, { Column } from '@/components/ui/DataTable';
+import React, { useState } from 'react';
+import { Image, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+
 import FormDialog from '@/components/ui/FormDialog';
 import { Colors } from '@/constants/theme';
 import { useDashboard } from '@/context/DashboardContext';
 import { useTheme } from '@/context/ThemeContext';
 import { Product } from '@/types/dashboard';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import React, { useState } from 'react';
-import { Image, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 export default function ProductsScreen() {
     const { products, addProduct, updateProduct, deleteProduct } = useDashboard();
@@ -87,7 +87,7 @@ export default function ProductsScreen() {
                         style={[styles.addBtn, { backgroundColor: theme.tint }]}
                     >
                         <Ionicons name="add" size={20} color="#fff" />
-                        <Text style={styles.addBtnText}>Add Product</Text>
+                        {/* <Text style={styles.addBtnText}>Add Product</Text> */}
                     </Pressable>
                 }
             />

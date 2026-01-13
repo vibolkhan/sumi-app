@@ -1,13 +1,13 @@
-
 import DataTable, { Column } from '@/components/ui/DataTable';
+import { Account, AccountType } from '@/types/dashboard';
+import React, { useState } from 'react';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+
 import FormDialog from '@/components/ui/FormDialog';
 import { Colors } from '@/constants/theme';
 import { useDashboard } from '@/context/DashboardContext';
 import { useTheme } from '@/context/ThemeContext';
-import { Account, AccountType } from '@/types/dashboard';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import React, { useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 export default function COAScreen() {
     const { accounts, addAccount } = useDashboard();
@@ -56,7 +56,7 @@ export default function COAScreen() {
                         style={[styles.addBtn, { backgroundColor: theme.tint }]}
                     >
                         <Ionicons name="add" size={20} color="#fff" />
-                        <Text style={styles.addBtnText}>Add Account</Text>
+                        {/* <Text style={styles.addBtnText}>Add Account</Text> */}
                     </Pressable>
                 }
             />

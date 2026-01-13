@@ -50,6 +50,8 @@ export default function DataTable<T extends { id: string | number }>({
         );
     }, [data, query, searchKey]);
 
+    const isMobile = width < 768;
+
     const renderHeader = () => (
         <View style={[styles.header, { backgroundColor: theme.icon, borderBottomColor: theme.icon }]}>
             {columns.map((col, idx) => (
@@ -60,30 +62,63 @@ export default function DataTable<T extends { id: string | number }>({
         </View>
     );
 
-    const renderItem = ({ item }: { item: T }) => (
-        <Pressable
-            onPress={() => onRowPress?.(item)}
-            style={({ pressed }) => [
-                styles.row,
-                {
-                    borderBottomColor: theme.icon,
-                    backgroundColor: pressed ? theme.icon : 'transparent'
-                }
-            ]}
-        >
-            {columns.map((col, idx) => (
-                <View key={idx} style={{ flex: col.flex, width: col.width, paddingHorizontal: 8 }}>
-                    {col.render ? (
-                        col.render(item)
-                    ) : (
-                        <Text style={[styles.cellText, { color: theme.text }]} numberOfLines={1}>
-                            {String(item[col.key as keyof T])}
-                        </Text>
-                    )}
-                </View>
-            ))}
-        </Pressable>
-    );
+    const renderItem = ({ item }: { item: T }) => {
+        if (isMobile) {
+            return (
+                <Pressable
+                    onPress={() => onRowPress?.(item)}
+                    style={({ pressed }) => [
+                        styles.card,
+                        {
+                            borderColor: theme.icon + '40',
+                            backgroundColor: theme.background
+                        },
+                        pressed && { backgroundColor: theme.icon + '20' }
+                    ]}
+                >
+                    {columns.map((col, idx) => (
+                        <View key={idx} style={styles.cardRow}>
+                            <Text style={[styles.cardLabel, { color: theme.text, opacity: 0.5 }]}>{col.title}</Text>
+                            <View style={[styles.cardValue, { flex: col.flex }]}>
+                                {col.render ? (
+                                    col.render(item)
+                                ) : (
+                                    <Text style={[styles.cellText, { color: theme.text, fontWeight: '600' }]}>
+                                        {String(item[col.key as keyof T])}
+                                    </Text>
+                                )}
+                            </View>
+                        </View>
+                    ))}
+                </Pressable>
+            );
+        }
+
+        return (
+            <Pressable
+                onPress={() => onRowPress?.(item)}
+                style={({ pressed }) => [
+                    styles.row,
+                    {
+                        borderBottomColor: theme.icon,
+                        backgroundColor: pressed ? theme.icon : 'transparent'
+                    }
+                ]}
+            >
+                {columns.map((col, idx) => (
+                    <View key={idx} style={{ flex: col.flex, width: col.width, paddingHorizontal: 8 }}>
+                        {col.render ? (
+                            col.render(item)
+                        ) : (
+                            <Text style={[styles.cellText, { color: theme.text }]} numberOfLines={1}>
+                                {String(item[col.key as keyof T])}
+                            </Text>
+                        )}
+                    </View>
+                ))}
+            </Pressable>
+        );
+    };
 
     return (
         <View style={styles.container}>
@@ -101,21 +136,35 @@ export default function DataTable<T extends { id: string | number }>({
                 {rightElement}
             </View>
 
-            <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-                <View style={{ minWidth: width > 800 ? '100%' : 800 }}>
-                    {renderHeader()}
-                    <FlatList
-                        data={filteredData}
-                        renderItem={renderItem}
-                        keyExtractor={item => String(item.id)}
-                        ListEmptyComponent={
-                            <View style={styles.empty}>
-                                <Text style={{ color: theme.text, opacity: 0.6 }}>No records found</Text>
-                            </View>
-                        }
-                    />
-                </View>
-            </ScrollView>
+            {isMobile ? (
+                <FlatList
+                    data={filteredData}
+                    renderItem={renderItem}
+                    keyExtractor={item => String(item.id)}
+                    contentContainerStyle={styles.listContent}
+                    ListEmptyComponent={
+                        <View style={styles.empty}>
+                            <Text style={{ color: theme.text, opacity: 0.6 }}>No records found</Text>
+                        </View>
+                    }
+                />
+            ) : (
+                <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+                    <View style={{ minWidth: width > 800 ? '100%' : 800 }}>
+                        {renderHeader()}
+                        <FlatList
+                            data={filteredData}
+                            renderItem={renderItem}
+                            keyExtractor={item => String(item.id)}
+                            ListEmptyComponent={
+                                <View style={styles.empty}>
+                                    <Text style={{ color: theme.text, opacity: 0.6 }}>No records found</Text>
+                                </View>
+                            }
+                        />
+                    </View>
+                </ScrollView>
+            )}
         </View>
     );
 }
@@ -152,5 +201,33 @@ const styles = StyleSheet.create({
         alignItems: 'center'
     },
     cellText: { fontSize: 14 },
-    empty: { padding: 40, alignItems: 'center' }
+    empty: { padding: 40, alignItems: 'center' },
+    listContent: { padding: 16, gap: 12 },
+    card: {
+        borderWidth: 1,
+        borderRadius: 16,
+        padding: 18,
+        gap: 14,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.1,
+        shadowRadius: 12,
+        elevation: 4,
+        marginBottom: 4,
+    },
+    cardRow: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        gap: 16
+    },
+    cardLabel: {
+        fontSize: 11,
+        fontWeight: '700',
+        textTransform: 'uppercase',
+        letterSpacing: 0.5,
+    },
+    cardValue: {
+        alignItems: 'flex-end',
+    }
 });

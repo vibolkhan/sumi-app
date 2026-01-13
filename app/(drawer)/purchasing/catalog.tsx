@@ -1,16 +1,22 @@
+import React, { useMemo, useState } from 'react';
+import { FlatList, Image, Pressable, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
 
+import AddToCartSheet from "@/components/carts/AddToCartSheet";
 import { Colors } from '@/constants/theme';
-import { useCart } from '@/context/CartContext';
 import { useDashboard } from '@/context/DashboardContext';
 import { useTheme } from '@/context/ThemeContext';
 import { Product } from '@/types/dashboard';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import React, { useMemo, useState } from 'react';
-import { FlatList, Image, Pressable, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
+
+// import { useCart } from '@/context/CartContext';
+
+
+
+
 
 export default function CatalogScreen() {
     const { products } = useDashboard();
-    const { addToCart } = useCart();
+    // const { addToCart } = useCart();
     const { colorScheme } = useTheme();
     const theme = Colors[colorScheme ?? 'light'];
     const { width } = useWindowDimensions();
@@ -22,15 +28,36 @@ export default function CatalogScreen() {
         return products.filter(p => p.name.toLowerCase().includes(query.toLowerCase()));
     }, [products, query]);
 
+    const [sheetOpen, setSheetOpen] = useState(false);
+    const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+
+    const openSheet = (p: Product) => {
+        // Map InventoryItem fields to Product fields
+        const product: Product = {
+            id: p.id,
+            name: p.name,
+            price: p.price ?? 0,
+            imageUri: p.imageUri,
+            barcode: p.barcode,
+        };
+        setSelectedProduct(product);
+        setSheetOpen(true);
+    };
+
+    const closeSheet = () => {
+        setSheetOpen(false);
+        setSelectedProduct(null);
+    };
+
     const renderProduct = ({ item }: { item: Product }) => (
-        <View style={[styles.card, { backgroundColor: theme.icon, borderColor: theme.icon, width: (width - 64) / numColumns - 12 }]}>
+        <View style={[styles.card, { backgroundColor: theme.icon, borderColor: theme.icon, width: (width - 24) / numColumns - 12 }]}>
             <Image source={{ uri: item.imageUri || 'https://via.placeholder.com/150' }} style={styles.image} />
             <View style={styles.cardInfo}>
                 <Text style={[styles.name, { color: theme.text }]} numberOfLines={1}>{item.name}</Text>
                 <Text style={[styles.price, { color: theme.tint }]}>${item.price.toFixed(2)}</Text>
 
                 <Pressable
-                    onPress={() => addToCart({ id: item.id, name: item.name, price: item.price, image: item.imageUri || '' }, 1)}
+                    onPress={() => openSheet({ id: item.id, name: item.name, price: item.price, imageUri: item.imageUri || '', barcode: item.barcode, })}
                     style={[styles.addBtn, { backgroundColor: theme.tint }]}
                 >
                     <Ionicons name="cart-outline" size={18} color="#fff" />
@@ -64,6 +91,8 @@ export default function CatalogScreen() {
                 columnWrapperStyle={numColumns > 1 ? { gap: 16 } : undefined}
                 ListEmptyComponent={<Text style={{ textAlign: 'center', marginTop: 40, color: theme.text }}>No products found</Text>}
             />
+
+            <AddToCartSheet open={sheetOpen} onClose={closeSheet} product={selectedProduct} />
         </View>
     );
 }
@@ -80,7 +109,7 @@ const styles = StyleSheet.create({
         borderWidth: 1,
     },
     input: { flex: 1, fontSize: 16 },
-    list: { padding: 16, gap: 16 },
+    list: { padding: 8, gap: 8, alignItems: 'center' },
     card: {
         borderRadius: 16,
         borderWidth: 1,

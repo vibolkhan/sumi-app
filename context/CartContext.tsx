@@ -12,7 +12,7 @@ export type CartItem = Product & { qty: number };
 
 type CartContextValue = {
   items: CartItem[];
-  addToCart: (p: Product) => void;
+  addToCart: (p: Product, qty: number) => void;
   decreaseQty: (productId: string) => void;
   removeFromCart: (productId: string) => void;
   clearCart: () => void;
@@ -42,11 +42,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setCartJSON(items);
   }, [items, loaded]);
 
-  const addToCart = (p: Product) => {
+  const addToCart = (p: Product, qty: number) => {
     setItems((prev) => {
       const found = prev.find((x) => x.id === p.id);
-      if (found) return prev.map((x) => (x.id === p.id ? { ...x, qty: x.qty + 1 } : x));
-      return [...prev, { ...p, qty: 1 }];
+      if (found) return prev.map((x) => (x.id === p.id ? { ...x, qty: x.qty + qty } : x));
+      return [...prev, { ...p, qty }];
     });
   };
 
